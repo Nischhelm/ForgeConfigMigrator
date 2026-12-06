@@ -1,3 +1,8 @@
+/*
+ * ConfigMigrator 1.0.0
+ * https://github.com/nischhelm/ForgeConfigMigrator
+ * SPDX-License-Identifier: MIT-0
+ */
 package configmigrator;
 
 import java.io.File;

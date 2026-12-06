@@ -96,6 +96,13 @@ warning is logged and null is returned.
 The `configmigratortest` package (not part of the helper) is a test mod that writes old config files on every launch,
 migrates them and checks the results. Run it as runServer and look for `ConfigMigratorTest` in the log.
 
+## Versioning and license
+
+The version is in the comment at the top of `ConfigMigrator.java`. Minor versions add helpers, major versions break
+existing ones.
+
+Licensed under [MIT-0](LICENSE): copy, modify and relicense it freely, no attribution needed.
+
 ## Limitations
 
 - FermiumBooter's `@MixinConfig.ConfigToggle` reads the `.cfg` during the coremod phase, before the mod is
