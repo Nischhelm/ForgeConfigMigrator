@@ -39,6 +39,7 @@ public class ConfigMigratorTest {
 				"general {",
 				"    I:oldValue=42",
 				"    S:movedOut=moved",
+				"    S:splitList=a; b;;c",
 				"    I:batchInt=8",
 				"    S:batchString=batch",
 				"    B:toggleOn=true",
@@ -112,6 +113,8 @@ public class ConfigMigratorTest {
 			}
 			ConfigMigrator.removeProperty(config, "general", "toggleWrongStart");
 			ConfigMigrator.removeProperty(config, "general", "obsolete");
+			ConfigMigrator.splitToList(config, "general", "splitList", ";");
+			check("missing split list", null, ConfigMigrator.splitToList(config, "general", "doesNotExist", ";"));
 
 			check("missing property", null, ConfigMigrator.renameProperty(config, "general", "doesNotExist", "x"));
 			check("missing category", null, ConfigMigrator.moveCategory(config, "general.doesnotexist", "general.x"));
@@ -156,6 +159,7 @@ public class ConfigMigratorTest {
 		check("moved properties string", "batch", TestConfig.sub.batchString);
 		check("merged toggles with one off", false, TestConfig.mergedOff);
 		check("merged toggles all on", true, TestConfig.mergedOn);
+		check("split to list", new String[] { "a", "b", "c" }, TestConfig.splitList);
 		check("merged sum with start value, broken value and wrong type skipped", 15, TestConfig.mergedSum);
 
 		String file = readFile(MODID);

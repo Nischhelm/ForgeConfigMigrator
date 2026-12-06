@@ -316,6 +316,30 @@ public final class ConfigMigrator {
 	}
 
 	/**
+	 * Turns a single value property into a list property by splitting its value, e.g. {@code "a;b;c"} into the entries
+	 * {@code a}, {@code b} and {@code c}. Entries are trimmed, empty entries are skipped. The type stays the same.
+	 *
+	 * @return the list property, or null if it doesn't exist. Properties that already are lists are returned unchanged
+	 */
+	@Nullable
+	public static Property splitToList(Configuration config, String category, String name, String separator) {
+		Property property = getProperty(config, category, name);
+		if (property == null || property.isList()) {
+			return property;
+		}
+		List<String> values = new ArrayList<>();
+		for (String value : property.getString().split(Pattern.quote(separator))) {
+			if (!value.trim().isEmpty()) {
+				values.add(value.trim());
+			}
+		}
+		Property list = new Property(name, values.toArray(new String[0]), property.getType());
+		list.setComment(property.getComment());
+		config.getCategory(category).put(name, list);
+		return list;
+	}
+
+	/**
 	 * @return the removed property or null if it didn't exist
 	 */
 	@Nullable

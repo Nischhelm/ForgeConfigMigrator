@@ -27,6 +27,8 @@ public class TestConfig {
 
 	public static int mergedSum = 0;
 
+	public static String[] splitList = {};
+
 	public static Sub sub = new Sub();
 
 	public static class Sub {
