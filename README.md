@@ -71,30 +71,40 @@ You can detect the migration like other changes with `config.hasChanged()`.
 Configuration myCfg = ConfigMigrator.loadAndMigrate(file, CFG_VERSION, MyModConfig::migrate);
 ```
 
-## Helpers
+## Methods
 
-All take dot-separated category paths. Category names are case-insensitive, property names case-sensitive (as in Forge).
+All take dot-separated category paths. Category names are case-insensitive, property names case-sensitive.
 Missing sources are skipped silently (methods return null). If the destination already exists, nothing happens, a
 warning is logged and null is returned.
 
+Usually you will rename, move or remove categories and properties via
+- `renameCategory`, `moveCategory`, `removeCategory`
+- `renameProperty`, `moveProperty`, `moveProperties`, `removeProperty`
+
+To deal with changing types of configs, the following methods are available
+
+| Method | Purpose                                                                                   |
+|---|-------------------------------------------------------------------------------------------|
+| `mergeProperties` | Several same-typed properties become one, folded from a start value with a merge function. |
+| `splitToList` | String like `a;b;c` becomes a String[] array                                        |
+| `listToMap` | String[] array of `key=value` entries becomes a `Map<String, ?>` field                    |
+| `listToMapOfArrays` | String[] array of `key: value, value, ...` entries becomes a `Map<String, String[]>` field |
+
+Further methods:
+
 | Method | Purpose                                                                                                                                                                                                                   |
 |---|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `getCategory` / `getProperty` | Lookup without creating anything (unlike `Configuration.getCategory`)                                                                                                                                                     |
+| `getCategory` / `getProperty` | Lookup without creating anything                                                                                                                                                                                          |
 | `getValue` | Value of a property, or a fallback if it doesn't exist                                                                                                                                                                    |
-| `renameCategory`, `moveCategory`, `removeCategory` | Categories including their properties and sub-categories                                                                                                                                                                  |
-| `renameProperty`, `moveProperty`, `moveProperties`, `removeProperty` | Properties                                                                                                                                                                                                                |
-| `splitToList` | Single value like `a;b;c` becomes a list (String to String[] field)                                                                                                                                                       |
-| `mergeProperties` | Several same-typed properties become one, folded from a start value with a merge function (e.g. toggles with `Boolean::logicalAnd`). Values are read by their type (`B:` Boolean, `I:` Integer, `D:` Double, else String) |
-| `listToMap` | `String[]` of `key=value` entries become a `Map<String, ?>` field                                                                                                                                                         |
-| `listToMapOfArrays` | `String[]` of `key, value, value, ...` entries become a `Map<String, String[]>` field                                                                                                                                     |
 | `isOlderThan` | Version comparison (`DefaultArtifactVersion`)                                                                                                                                                                             |
 
-`@Config` can't hold lists/sets, maps of maps or objects, or arrays of objects, so there are no helpers for those.
+Forge configs can't hold maps of maps or objects, or arrays of objects, so there are no helpers for those.
 
-## Test mod
+## Example mod
 
-The `configmigratortest` package (not part of the helper) is a test mod that writes old config files on every launch,
-migrates them and checks the results. Run it as runServer and look for `ConfigMigratorTest` in the log.
+The `configmigratorexample` package (not part of the helper) is an example and test mod. `ExampleConfig` shows a
+typical `@Config` migration with version blocks. On every launch the mod writes config files of an older version,
+migrates them and checks the results. Run it as runServer and look for `ConfigMigratorExample` in the log.
 
 ## Versioning and license
 
@@ -105,5 +115,5 @@ Licensed under [MIT-0](LICENSE): copy, modify and relicense it freely, no attrib
 
 ## Limitations
 
-- FermiumBooter's `@MixinConfig.ConfigToggle` reads the `.cfg` during the coremod phase, before the mod is
+- FermiumBooter's `@MixinConfig` reads the `.cfg` during the coremod phase, before the mod is
   constructed. So renaming/moving mixin toggles will misread them as their defaultEnabled on the launch they are migrated.

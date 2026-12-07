@@ -4,7 +4,7 @@ plugins {
     id 'wtf.gofancy.fancygradle' version "${fancy_gradle_version}"
 }
 
-// Dev environment for working on ConfigMigrator in an IDE and running the test mod (package configmigratortest)
+// Dev environment for working on ConfigMigrator in an IDE and running the example mod (package configmigratorexample)
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(8)
 
