@@ -27,6 +27,8 @@ tasks.matching { it.name == 'runServer' }.configureEach { standardInput = System
 
 repositories {
     maven { url = 'https://jitpack.io' }
+    // before the forge maven that ForgeGradle adds, which is often slow or down
+    mavenCentral()
 }
 
 dependencies {
